@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragment Info</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .section ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .highlight-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .feature-card .icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .feature-card p {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .back-btn {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Fragment Platform</h1>
+            <p>Маркетплейс Telegram NFT</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>🎯 Что такое Fragment?</h2>
+                <p>
+                    Fragment — официальный маркетплейс от Telegram для покупки и продажи уникальных цифровых активов, 
+                    включая имена пользователей, номера телефонов и коллекционные NFT подарки (Star Gifts).
+                </p>
+            </div>
+            
+            <div class="highlight-box">
+                <strong>💡 Интересный факт:</strong> Star Gifts - это коллекционные NFT подарки, которые можно отправлять 
+                друзьям в Telegram. Каждый подарок уникален и имеет свою ценность.
+            </div>
+            
+            <div class="section">
+                <h2>✨ Возможности</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">🎁</div>
+                        <h3>NFT Подарки</h3>
+                        <p>Star Gifts</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">💰</div>
+                        <h3>Торговля</h3>
+                        <p>Покупка/продажа</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔒</div>
+                        <h3>Безопасность</h3>
+                        <p>Блокчейн TON</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h3>Быстро</h3>
+                        <p>Мгновенно</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📊 Как это работает</h2>
+                <ul>
+                    <li>Получайте Star Gifts от друзей или покупайте на Fragment</li>
+                    <li>Конвертируйте подарки в Telegram Stars (⭐)</li>
+                    <li>Используйте Stars для покупки новых подарков</li>
+                    <li>Отправляйте подарки другим пользователям</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>💎 Типы подарков</h2>
+                <p>
+                    <strong>Обычные подарки</strong> (15-200 ⭐) - доступны всем<br>
+                    <strong>Редкие подарки</strong> (500-1000 ⭐) - ограниченные серии<br>
+                    <strong>Уникальные</strong> (2500+ ⭐) - эксклюзивные коллекции
+                </p>
+            </div>
+            
+            <div class="highlight-box">
+                <strong>⚠️ Важно:</strong> Все транзакции проходят через официальную платформу Fragment 
+                на блокчейне TON, что гарантирует безопасность и прозрачность всех операций.
+            </div>
+            
+            <a href="#" class="back-btn" onclick="window.history.back(); return false;">← Вернуться назад</a>
+        </div>
+    </div>
+    
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            window.history.back();
+        });
+    </script>
+</body>
+</html>

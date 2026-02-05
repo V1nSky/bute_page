@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель Воркера</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .leaderboard {
+            list-style: none;
+        }
+        
+        .leaderboard li {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .rank {
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .worker-info {
+            flex: 1;
+        }
+        
+        .worker-name {
+            font-weight: 600;
+        }
+        
+        .worker-profit {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #1e3c72;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👷 Панель Воркера</h1>
+        <p id="username">Загрузка...</p>
+    </div>
+    
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Загрузка данных...</p>
+    </div>
+    
+    <div id="content" style="display: none;">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Текущая прибыль</h3>
+                <div class="value" id="current-profit">0 ⭐</div>
+            </div>
+            <div class="stat-card">
+                <h3>Всего заработано</h3>
+                <div class="value" id="total-profit">0 ⭐</div>
+            </div>
+            <div class="stat-card">
+                <h3>Рефералов</h3>
+                <div class="value" id="referrals">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Баланс</h3>
+                <div class="value" id="balance">0 ⭐</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🏆 Топ Воркеров</h2>
+            <ul class="leaderboard" id="leaderboard">
+                <li>
+                    <span class="rank">1</span>
+                    <div class="worker-info">
+                        <div class="worker-name">Загрузка...</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>💼 Действия</h2>
+            <button class="btn" onclick="window.location.href='/auth.html?chatId=' + chatId">
+                🔐 Авторизация
+            </button>
+            <button class="btn" onclick="window.location.href='/market?chatId=' + chatId">
+                🛍 Маркетплейс
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const chatId = urlParams.get('chatId');
+        
+        async function loadWorkerData() {
+            try {
+                if (!chatId) {
+                    throw new Error('Chat ID not found');
+                }
+                
+                // Загружаем данные воркера
+                const response = await fetch(`/api/worker/data?chatId=${chatId}`);
+                const data = await response.json();
+                
+                if (data.status === 'error') {
+                    throw new Error(data.message);
+                }
+                
+                // Обновляем UI
+                document.getElementById('username').textContent = data.username || 'Воркер';
+                document.getElementById('current-profit').textContent = `${data.worker_profits || 0} ⭐`;
+                document.getElementById('total-profit').textContent = `${data.worker_total_profits || 0} ⭐`;
+                document.getElementById('referrals').textContent = data.referrals_count || 0;
+                document.getElementById('balance').textContent = `${data.balance || 0} ⭐`;
+                
+                // Топ воркеров
+                const leaderboard = document.getElementById('leaderboard');
+                if (data.top_workers && data.top_workers.length > 0) {
+                    leaderboard.innerHTML = data.top_workers.map((worker, index) => `
+                        <li>
+                            <span class="rank">${index + 1}</span>
+                            <div class="worker-info">
+                                <div class="worker-name">${worker.username || 'Worker ' + (index + 1)}</div>
+                                <div class="worker-profit">${worker.profit || 0} ⭐</div>
+                            </div>
+                        </li>
+                    `).join('');
+                } else {
+                    leaderboard.innerHTML = '<li>Нет данных</li>';
+                }
+                
+                // Показываем контент
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error loading worker data:', error);
+                document.getElementById('loading').innerHTML = `
+                    <p>⚠️ Ошибка загрузки данных</p>
+                    <p style="font-size: 12px; opacity: 0.7; margin-top: 10px;">${error.message}</p>
+                `;
+            }
+        }
+        
+        if (chatId) {
+            loadWorkerData();
+        } else {
+            document.getElementById('loading').innerHTML = `
+                <p>⚠️ Откройте через бота</p>
+            `;
+        }
+        
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            window.location.href = '/index.html?chatId=' + chatId;
+        });
+    </script>
+</body>
+</html>
